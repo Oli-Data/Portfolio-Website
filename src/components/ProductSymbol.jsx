@@ -1,3 +1,4 @@
+import lumitudyDaisy from '../assets/lumitudy-daisy.svg'
 import styles from './ProductSymbol.module.css'
 
 
@@ -5,7 +6,12 @@ import styles from './ProductSymbol.module.css'
 // layers keep details crisp without gradients, filters or shared SVG IDs. The
 // adjacent exact wordmark supplies the accessible product name.
 export default function ProductSymbol({ product, compact = false }) {
-  return <svg className={`${styles.symbol}${compact ? ` ${styles.compact}` : ''}`} data-product-symbol={product} viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">
+  const className = `${styles.symbol}${compact ? ` ${styles.compact}` : ''}`
+  if (product === 'lumitudy') {
+    return <img className={className} data-product-symbol={product} src={lumitudyDaisy} alt="" />
+  }
+
+  return <svg className={className} data-product-symbol={product} viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">
     {product === 'night-owl' && <>
       <path data-symbol-part="face" className={styles.owlFace} d="M8.5 13C14 16.5 18 17 23 15Q32 12.5 41 15C46 17 50 16.5 55.5 13L54 23C59.5 30 59.5 41 51 49C45 54.5 37.5 58 32 59C26.5 58 19 54.5 13 49C4.5 41 4.5 30 10 23Z" />
       <path data-symbol-part="brow" className={styles.owlBrow} d="M16 20Q23 17 32 18Q41 17 48 20Q39 19 32 23Q25 19 16 20Z" />
@@ -14,14 +20,6 @@ export default function ProductSymbol({ product, compact = false }) {
       <circle data-symbol-part="pupil" className={styles.owlPupil} cx="20" cy="35" r="4.6" />
       <circle data-symbol-part="pupil" className={styles.owlPupil} cx="44" cy="35" r="4.6" />
       <path data-symbol-part="beak" className={styles.owlGold} d="M28 44Q32 41 36 44L32 53Z" />
-    </>}
-    {product === 'lumitudy' && <>
-      {/* Curved roots tuck beneath the hub without crossing adjacent outlines. */}
-      <g className={styles.flowerPetals}>
-        {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => <path key={angle} data-symbol-part="petal" d="M29 25C29 21.5 26.5 19.2 26.5 15.5V9.5C26.5 2.2 37.5 2.2 37.5 9.5V15.5C37.5 19.2 35 21.5 35 25Z" transform={`rotate(${angle} 32 32)`} />)}
-      </g>
-      <circle data-symbol-part="flower-hub" className={styles.flowerHub} cx="32" cy="32" r="10.5" />
-      <circle data-symbol-part="flower-center" className={styles.flowerCenter} cx="32" cy="32" r="7.2" />
     </>}
     {product === 'selah' && <>
       <g className={styles.selahFlames}>
