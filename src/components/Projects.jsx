@@ -5,6 +5,7 @@ import ProductSymbol from './ProductSymbol'
 import ResearchSymbol from './ResearchSymbol'
 import './Projects.css'
 import './ProjectPreview.css'
+import './AtlasLink.css'
 
 const repo = 'https://github.com/Oli-Data/'
 const projects = [
@@ -44,9 +45,16 @@ const projects = [
 ]
 
 function ProjectVisual({id}) {
-  if(id==='ookla') return <div className="project-visual map-visual" aria-hidden="true"><svg viewBox="0 0 360 180"><defs><linearGradient id="map-glass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c9eefa"/><stop offset="1" stopColor="#4a99be"/></linearGradient></defs><path d="M151 17l62 5-7 53 62 72-24 19-51-33-27-50-21-18z" fill="url(#map-glass)" fillOpacity=".65" stroke="#e0f8ff"/><g stroke="currentColor" strokeOpacity=".2"><path d="M24 45h310M24 90h310M24 135h310M85 20v145M135 20v145M185 20v145M235 20v145M285 20v145"/></g><g fill="#e2faf3" stroke="#429dab"><circle cx="170" cy="68" r="5"/><circle cx="188" cy="103" r="5"/><circle cx="235" cy="144" r="5"/></g><path d="M170 68l18 35 47 41" stroke="#b6f4d2" fill="none" strokeDasharray="4 5"/></svg><span>California / geographic study</span></div>
+  if(id==='ookla') return <div className="project-visual map-visual" aria-hidden="true"><svg viewBox="0 0 360 180"><defs><linearGradient id="map-glass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c9eefa"/><stop offset="1" stopColor="#4a99be"/></linearGradient></defs><path d="M151 17l62 5-7 53 62 72-24 19-51-33-27-50-21-18z" fill="url(#map-glass)" fillOpacity=".65" stroke="#e0f8ff"/><g stroke="currentColor" strokeOpacity=".2"><path d="M24 45h310M24 90h310M24 135h310M85 20v145M135 20v145M185 20v145M235 20v145M285 20v145"/></g><g fill="#e2faf3" stroke="#429dab"><circle cx="170" cy="68" r="5"/><circle cx="188" cy="103" r="5"/><circle cx="235" cy="144" r="5"/></g><path d="M170 68l18 35 47 41" stroke="#b6f4d2" fill="none" strokeDasharray="4 5"/></svg></div>
   if(id==='luz') return <div className="project-visual luz-visual" aria-hidden="true"><div className="luz-vector"><ProductSymbol product="luz" /></div><span>Context → correction → continuity</span></div>
   return <div className="project-visual model-visual"><div><strong>86<span>%</span></strong><p>Recorded accuracy</p></div><div><strong>0.59</strong><p>Arrest-class recall</p></div><span>Random holdout · ~75% baseline</span></div>
+}
+
+function focusAtlasEntry(link) {
+  if (link && window.location.hash === '#ookla') {
+    link.focus({ preventScroll: true })
+    link.closest('article').scrollIntoView({ behavior: 'instant' })
+  }
 }
 
 function ProjectCard({ p }) {
@@ -54,7 +62,11 @@ function ProjectCard({ p }) {
     <ProjectVisual id={p.id}/>
     <div className="project-content">
       <p className="eyebrow">{p.number} / {p.kind}</p><span className="status-chip">{p.status}</span>
-      <h3 className="project-name">{p.id === 'luz' ? <LuzBrand compact /> : <><ResearchSymbol compact /><span>{p.name}</span></>}</h3>
+      <h3 className="project-name">{p.id === 'luz' ? <LuzBrand compact /> : <><ResearchSymbol compact />
+        {p.id === 'ookla' ? <a id="atlas-link" href="/research/california-mobile-broadband-atlas/" ref={focusAtlasEntry}>
+          <span>{p.name}</span>
+          <span className="button button-primary explore">Explore the atlas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></span>
+        </a> : <span>{p.name}</span>}</>}</h3>
       <p className="project-thesis">{p.title}</p><p>{p.description}</p>
       <div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div>
       <details><summary>{p.id === 'luz' ? 'My work & project notes' : 'Methods & results'} <span>+</span></summary><div className="detail-body">

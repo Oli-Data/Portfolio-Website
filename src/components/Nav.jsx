@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import ThemeControl from './ThemeControl'
 import './Nav.css'
 
-const links = [['#projects', 'Selected work'], ['#about', 'About me'], ['#contact', 'Let’s talk']]
+const defaultLinks = [['#projects', 'Selected work'], ['#about', 'About me'], ['#contact', 'Let’s talk']]
 
-export default function Nav({ homePath = '' }) {
+export default function Nav({ homePath = '', links = defaultLinks }) {
   const menu = useRef(null)
   const trigger = useRef(null)
   useEffect(() => {

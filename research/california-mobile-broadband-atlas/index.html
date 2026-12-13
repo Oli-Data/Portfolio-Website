@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>California at speed · Mobile broadband atlas · Christian O.</title>
+    <link rel="icon" href="/favicon.svg" />
+    <noscript
+      ><style>
+        .atlas .viewer,
+        .theme-control {
+          display: none;
+        }
+        .atlas .spread {
+          display: block;
+        }
+        .comparison {
+          margin-top: 24px;
+        }
+      </style></noscript
+    >
+    <!-- portfolio-appearance -->
+    <meta
+      name="description"
+      content="Explore sampled mobile download speeds across three California regions in 2020 and 2025, with exact regional medians and observation counts."
+    />
+    <script type="module" src="/src/atlas/main.jsx"></script>
+  </head>
+  <body class="atlas">
+    <div id="root">
+      <div aria-hidden="true" class="aero-background">
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="horizon"></div>
+        <div class="wave"></div>
+        <span class="bubble bubble-one"></span><span class="bubble bubble-two"></span
+        ><span class="bubble bubble-three"></span>
+      </div>
+      <a class="skip-link" href="#main">Skip to content</a>
+      <div id="atlas-header"></div>
+
+      <main id="main" class="section-width">
+        <div class="trail">
+          <a class="text-link back" href="/#ookla">← Back to selected work</a
+          ><span>Research &amp; analysis <i>/</i> 03</span>
+        </div>
+        <div class="spread glass">
+          <article class="intro">
+            <div class="study-label">
+              <span id="atlas-symbol"></span>
+              <div>
+                <p class="eyebrow">CALIFORNIA MOBILE BROADBAND</p>
+                <p>Interactive atlas <i>·</i> Research draft</p>
+              </div>
+            </div>
+            <h1>California<br /><span>at speed.</span></h1>
+            <p class="finding">
+              In 2020, the Central Valley’s sampled median download speed was
+              <strong>17.135 Mbps lower</strong> than the Bay Area’s. In 2025, it was
+              <strong>3.706 Mbps higher.</strong>
+            </p>
+          </article>
+          <section
+            aria-label="Interactive map of sampled California mobile download speeds"
+            class="viewer"
+          >
+            <div id="scene">
+              <canvas
+                aria-label="3D map. Each column aggregates tile-quarters within a 12 km square. Left and right arrows inspect cells by county. Plus and minus zoom. Home resets the view. Escape clears selection."
+                id="map"
+                role="group"
+                tabindex="0"
+              ></canvas>
+              <div aria-hidden="true" id="labels"></div>
+              <div aria-hidden="true" class="compass">
+                <b>N</b
+                ><svg height="28" viewBox="0 0 20 30" width="19">
+                  <path d="M10 0L19 29L10 23L1 29Z" fill="#c4edff"></path>
+                  <path d="M10 0L10 23L19 29Z" fill="#6097b5"></path>
+                </svg>
+              </div>
+              <div aria-label="Map year" class="years" role="group">
+                <button aria-pressed="false" data-year="2020">2020</button
+                ><button aria-pressed="true" data-year="2025">2025</button>
+              </div>
+              <div class="map-controls">
+                <button aria-label="Zoom in" id="in" title="Zoom in">+</button>
+                <button aria-label="Zoom out" id="out" title="Zoom out">−</button>
+                <button aria-label="Reset view" id="home" title="Reset view">
+                  <svg
+                    fill="none"
+                    height="19"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    width="19"
+                  >
+                    <path d="M3 9v-6m0 6h6M4 8a9 9 0 1 1 0 9"></path>
+                  </svg>
+                </button>
+              </div>
+              <aside hidden="" id="tip">
+                <button aria-label="Close cell details" id="close">×</button>
+                <div aria-live="polite" id="reading" role="status"></div>
+              </aside>
+              <div hidden="" id="fallback">
+                3D view unavailable. Compare regional medians in the table.
+              </div>
+            </div>
+            <div class="key">
+              <div><strong>Median Mbps</strong> <span>· fixed scale</span></div>
+              <div aria-label="Color starts at the indicated speed" class="swatches">
+                <span>0</span><span>100</span><span>200</span><span>300</span><span>400+</span>
+              </div>
+              <div class="missing"><i></i>No sample ≠ zero</div>
+            </div>
+            <div class="caption">
+              <span id="hint">Select a column · 12 km grid</span>
+              <span aria-live="polite" id="count"></span>
+            </div>
+          </section>
+          <section class="comparison">
+            <h2>Regional medians <small>Mbps</small></h2>
+            <table
+              aria-label="Median mobile download speeds in Mbps and qualifying tile-quarter counts by region and year"
+            >
+              <thead>
+                <tr>
+                  <th scope="col">Study area</th>
+                  <th scope="col">2020</th>
+                  <th scope="col">2025</th>
+                </tr>
+              </thead>
+              <tbody id="rows">
+                <tr>
+                  <th scope="row">Bay Area</th>
+                  <td>52.058<span>n = 2,657</span></td>
+                  <td>263.761<span>n = 1,014</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Central Valley</th>
+                  <td>34.923<span>n = 1,245</span></td>
+                  <td>267.467<span>n = 651</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Southern California</th>
+                  <td>43.937<span>n = 8,688</span></td>
+                  <td>276.4945<span>n = 2,738</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <strong>n</strong> counts tile-quarters with at least 20 mobile tests each. The map groups
+              them into 12 km squares.
+            </p>
+            <p>
+              This mobile Speedtest® sample does not measure coverage. No sample does not mean no
+              service.
+            </p>
+          </section>
+        </div>
+        <div class="notes">
+          <div class="credit">
+            <a href="#sources">Ookla® Open Data</a> <i>·</i> Mobile <i>·</i> Q1–Q4 in both years
+          </div>
+          <div class="project-actions">
+            <a class="text-link project-link" href="/research/california-mobile-broadband-divide/"
+              >Read the analysis</a
+            ><a
+              class="text-link project-link"
+              href="https://github.com/Oli-Data/Ookla-Data"
+              rel="noopener noreferrer"
+              target="_blank"
+              >View the research &amp; code</a
+            >
+          </div>
+        </div>
+        <details>
+          <summary>How to read this map<span aria-hidden="true">+</span></summary>
+          <div class="methods">
+            <p>
+              Drag to pan, or use Shift + drag to rotate. Zoom with the + and − buttons. On a phone, zoom
+              in before dragging vertically. Use the map’s left and right arrow keys to browse cells,
+              Home to reset, or Escape to clear a selection.
+            </p>
+            <p>
+              Each column shows the median download speed for a 12 × 12 km display square in California
+              Albers. These squares group observations from smaller Ookla source tiles. Height starts at
+              zero and increases linearly on the same scale in both years. Color bands start at the
+              labeled speeds. Gray rings show cells sampled only in the other year. Blank areas have no
+              qualifying data in either year. Neither indicates zero speed or lack of service. In Day
+              mode higher speeds are darker. In Night mode they are brighter. Swatches match column tops.
+              The selected cell has a double ring.
+            </p>
+            <p>
+              Each record averages at least 20 mobile tests in one Ookla tile in one quarter. We take the
+              unweighted median of those averages separately for each square and region. The same tile
+              can contribute up to four times per year. The table uses the original records, so dense
+              squares contribute more records.
+            </p>
+            <p>
+              We pooled the three extracts, removed duplicate tile-quarters and assigned tile centers to
+              study counties using 2023 Census tracts. A square can cross a county boundary. Extracts
+              cover parts of the named regions. The results describe submitted tests and cannot establish
+              causes or estimate service for every resident.
+            </p>
+          </div>
+        </details>
+        <section id="sources">
+          <h2>Sources and reuse</h2>
+          <p>
+            Based on Christian Olivares-Rodriguez’s analysis of
+            <a href="https://registry.opendata.aws/speedtest-global-performance/"
+              >Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps</a
+            >, provided by Ookla. Mobile data for Q1–Q4 in 2020 and 2025. Cached extracts checked 13
+            December 2026. Original AWS download date unknown.
+          </p>
+          <p>
+            The
+            <a href="https://github.com/teamookla/ookla-open-data#license">original speed data</a> and
+            the <a href="/data/california-atlas/sample.json" download>adapted speed data (JSON)</a> are
+            licensed under
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. This
+            adaptation filters and deduplicates observations, converts kbps to Mbps and aggregates them
+            by year, region and grid square. The data are provided without warranty. The data license is
+            separate from the site code and Census geography.
+          </p>
+          <p>
+            U.S. Census Bureau,
+            <a href="https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_state_500k.zip"
+              >2021 cartographic state boundaries</a
+            >
+            and
+            <a href="https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_06_tract.zip"
+              >2023 TIGER/Line California tracts</a
+            >. State outline simplified and county lines dissolved, clipped and simplified for display
+            only. The lines have no legal status.
+          </p>
+          <p><a href="/data/california-atlas/NOTICE.txt">Software license notices</a></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
