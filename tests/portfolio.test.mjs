@@ -64,8 +64,13 @@ test('single-page navigation remains keyboard usable, dismissible and bounded on
 })
 
 test('local anchors have actual destinations and no future-home link was fabricated', () => {
-  const all=['Hero','Projects','About','Footer','Nav'].map(name=>read(`src/components/${name}.jsx`)).join('\n')
-  for(const anchor of all.matchAll(/href="#([^"]+)"/g)) assert.ok(all.includes(`id="${anchor[1]}"`),anchor[1])
+  const all=['Hero','Projects','About','Footer','Nav','HomeHeader'].map(name=>read(`src/components/${name}.jsx`)).join('\n')
+  const targets = new Set(Array.from(all.matchAll(/\bid="([^"]+)"/g), match => match[1]))
+  // ProjectCard renders the data ID, including the two research jump targets.
+  assert.ok(current.includes('id={p.id}'))
+  for (const project of projectData(current)) targets.add(project.id)
+  for (const anchor of all.matchAll(/href="#([^"]+)"/g)) assert.ok(targets.has(anchor[1]), anchor[1])
+  for (const link of read('src/App.jsx').matchAll(/\['#([^']+)',/g)) assert.ok(targets.has(link[1]), link[1])
   assert.match(all,/id="projects"/)
   assert.match(all,/id="about"/)
   assert.match(all,/id="contact"/)
@@ -74,7 +79,7 @@ test('local anchors have actual destinations and no future-home link was fabrica
 
 
 test('primary actions retain accessible depth while supporting destinations stay quiet', () => {
-  const components=['Hero','Projects','About','Footer','Nav'].map(name=>read(`src/components/${name}.jsx`)).join('\n')
+  const components=['Hero','Projects','About','Footer','Nav','HomeHeader'].map(name=>read(`src/components/${name}.jsx`)).join('\n')
   assert.doesNotMatch(components, /ArrowIcon|Scroll to explore ↓|Back to top ↑|>→</)
   const css=read('src/styles/refinements.css')
   assert.match(css, /a\[href\]\.button/)
@@ -123,4 +128,16 @@ test('CO initials center the visible pair without trailing negative letter spaci
   assert.match(css, /\.monogram \{ letter-spacing:0; \}/)
   assert.match(css, /\.monogram-letters \{ display:inline-flex; align-items:center; letter-spacing:0; \}/)
   assert.match(css, /\.monogram-letters > span \{ margin-inline-start:-\.08em; \}/)
+})
+
+test('homepage offers the same direct hiring and work routes in both layouts', () => {
+  const app = read('src/App.jsx')
+  const header = read('src/components/HomeHeader.jsx')
+  const pdf = read('src/components/Hero.jsx').match(/href="([^"]+\.pdf)"/)[1]
+  assert.ok(app.includes(`['${pdf}', 'Résumé']`))
+  for (const target of ['projects', 'research', 'about', 'contact']) assert.ok(app.includes(`['#${target}',`))
+  assert.equal(header.match(/<Destinations links=\{links\}/g).length, 2)
+  assert.match(header, /aria-haspopup="dialog"/)
+  assert.match(header, /showModal\(\)/)
+  assert.match(header, /<dialog[^>]*aria-label="Portfolio menu"/)
 })

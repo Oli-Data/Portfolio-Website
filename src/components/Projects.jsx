@@ -85,7 +85,7 @@ function AtlasIntro({ p }) {
 }
 
 function ProjectCard({ p }) {
-  return <article className={`project-card glass tone-${p.accent}`} id={p.id} data-scroll-reveal="" data-reveal-delay={p.id === 'chicago' ? '80' : undefined}>
+  return <article className={`project-card glass tone-${p.accent}`} id={p.id} tabIndex={-1} data-scroll-reveal="" data-reveal-delay={p.id === 'chicago' ? '80' : undefined}>
     <ProjectVisual id={p.id}/>
     <div className="project-content">
       <p className="eyebrow">{p.number} / {p.kind}</p><span className="status-chip">{p.status}</span>
@@ -108,43 +108,46 @@ function ProjectCard({ p }) {
 }
 
 export default function Projects() {
-  return <section id="projects" className="projects section-width">
-    <div className="section-heading" data-scroll-reveal=""><div><p className="eyebrow">SELECTED WORK / 01—05</p><h2>Selected projects.</h2></div><p>Study tools, livestream automation, and research using real-world datasets.</p></div>
-    <p className="project-group-label">WORKING SOFTWARE</p>
+  return <section id="projects" tabIndex={-1} className="projects section-width">
+    <div className="work-heading" data-scroll-reveal="">
+      <p className="eyebrow">SELECTED WORK / 01—05</p>
+      <h2>WORKING SOFTWARE</h2>
+    </div>
     <article className="featured-project glass" id="lumitudy" data-scroll-reveal="">
       <div className="featured-copy">
-        <p className="eyebrow">01 / LEARNING SOFTWARE</p><span className="status-chip">Working prototype</span>
+        <div className="project-meta"><p className="eyebrow">01 / LEARNING SOFTWARE</p><span className="status-chip">Working prototype</span></div>
         <h3><LumitudyBrand compact /><span className="project-tagline">Turn chapters into practice.</span></h3>
-        <p>A study app that turns textbook chapters into flashcards, quizzes, and live study sessions. Source passages stay beside flashcards so answers are easier to review.</p>
-        <ul className="contribution-list"><li>Extract chapters from PDF, DOCX, and EPUB files</li><li>Generate flashcards with references to the source text</li><li>Save study sets, take quizzes, and join live quiz rooms</li></ul>
-        <div className="tags"><span>FastAPI</span><span>React</span><span>WebSockets</span><span>SQLite</span></div>
-        <details><summary>My work & project notes <span>+</span></summary><div className="detail-body">
+        <p>I built Lumitudy so students can check a flashcard against the passage it came from. A chapter can also become a quiz or a live study session.</p>
+        <details><summary>Features & project notes <span>+</span></summary><div className="detail-body">
+          <h4>What it does</h4>
+          <ul className="contribution-list"><li>Extract chapters from PDF, DOCX, and EPUB files</li><li>Generate flashcards with references to the source text</li><li>Save study sets, take quizzes, and join live quiz rooms</li></ul>
+          <div className="tags"><span>FastAPI</span><span>React</span><span>WebSockets</span><span>SQLite</span></div>
           <h4>My contribution</h4><p>Built the React interface and FastAPI backend, including document parsing, chapter selection, AI-generated study material, accounts, and saved sets. The server grades exams and runs live quiz rooms over WebSockets.</p>
           <h4>Current stage</h4><p>A working prototype. Source passages help people check generated answers, but answers can still be wrong. Live rooms run in one server process and are lost on restart; recovery and concurrent use need more testing before a dependable public launch.</p>
           <p><strong>Planned home:</strong> lumitudy.com. The custom domain is not connected yet.</p>
         </div></details>
         <a className="text-link project-link" href="https://github.com/Oli-Data/lumitudy" target="_blank" rel="noopener noreferrer">View the source code</a>
       </div>
-      <figure className="featured-image"><div className="window-bar"><span/><span/><span/><p>LUMITUDY / INTERFACE PREVIEW</p></div><img src="/images/lumitudy-aqua-preview.png" width="1212" height="1080" alt="Lumitudy’s aqua glass sign-in screen, with sky-blue and fresh-green study cards and a brighter way to study headline." loading="lazy"/><figcaption>Lumitudy prototype · interface preview.</figcaption></figure>
+      <figure className="featured-image"><img src="/images/lumitudy-aqua-preview.png" width="1212" height="1080" alt="Lumitudy’s aqua glass sign-in screen, with sky-blue and fresh-green study cards and a brighter way to study headline." loading="lazy"/></figure>
     </article>
     <article className="featured-project glass selah-project" id="selah" data-scroll-reveal="">
       <div className="featured-copy">
-        <p className="eyebrow">02 / WORKFLOW AUTOMATION</p>
-        <span className="status-chip">Windows alpha</span>
+        <div className="project-meta"><p className="eyebrow">02 / WORKFLOW AUTOMATION</p><span className="status-chip">Windows alpha</span></div>
         <h3><SelahBrand compact /><span className="project-tagline">Livestream setup, step by step.</span></h3>
-        <p>A Windows app that helps church volunteers prepare Facebook Live streams and control OBS from one place.</p>
-        <ul className="contribution-list"><li>Reuse English and Spanish service details and speaker presets</li><li>Prepare Facebook Live and send stream details to OBS</li><li>Review the setup before starting streaming and recording</li></ul>
-        <div className="tags"><span>Python</span><span>HTML & CSS</span><span>Windows desktop</span><span>Browser automation</span><span>OBS WebSocket</span></div>
-        <details><summary>My work & project notes <span>+</span></summary><div className="detail-body">
+        <p>Setting up a church livestream means checking both Facebook Live and OBS. I built Selah so volunteers can reuse service details and review both connections before going live.</p>
+        <details><summary>Features & project notes <span>+</span></summary><div className="detail-body">
+          <h4>What it does</h4>
+          <ul className="contribution-list"><li>Reuse English and Spanish service details and speaker presets</li><li>Prepare Facebook Live and send stream details to OBS</li><li>Review the setup before starting streaming and recording</li></ul>
+          <div className="tags"><span>Python</span><span>HTML & CSS</span><span>Windows desktop</span><span>Browser automation</span><span>OBS WebSocket</span></div>
           <h4>My contribution</h4><p>Built a Python desktop app with an HTML/CSS interface, Chrome automation for Facebook, and a local OBS WebSocket connection. The setup flow covers sign-in, service details, and stream preparation.</p>
           <h4>How it works</h4><p>Preparation keeps streaming and recording off. After a final review, the operator starts both outputs and the app checks their status. Scenes and audio stay in OBS; the operator confirms the audience and publication state on Facebook.</p>
           <h4>Current stage</h4><p>An unsigned Windows alpha that has passed local automated checks. Clean-machine and complete live-service testing are still pending. No public download is available yet.</p>
         </div></details>
         <a className="text-link project-link" href="/images/selah/selah-workspace-wide.png" target="_blank" rel="noopener noreferrer">View the full workspace screenshot</a>
       </div>
-      <figure className="featured-image selah-image"><div className="window-bar"><span/><span/><span/><p>SELAH / WINDOWS DESKTOP ALPHA</p></div><div className="project-preview-crop"><img src="/images/selah/selah-workspace-wide.png" width="2560" height="1440" alt="Selah’s service editor beside the Facebook and OBS connection checks and start-review controls." loading="lazy"/></div><figcaption>Service details and connection checks · Windows alpha.</figcaption></figure>
+      <figure className="featured-image selah-image"><div className="project-preview-crop"><img src="/images/selah/selah-workspace-wide.png" width="2560" height="1440" alt="Selah’s service editor beside the Facebook and OBS connection checks and start-review controls." loading="lazy"/></div></figure>
     </article>
-    <div className="research-group"><p className="project-group-label">RESEARCH & ANALYSIS</p><div className="project-grid">{projects.filter(p => p.id !== 'luz').map(p => <ProjectCard key={p.id} p={p} />)}</div></div>
+    <div className="research-group"><h2 id="research" tabIndex={-1}>RESEARCH & ANALYSIS</h2><div className="project-grid">{projects.filter(p => p.id !== 'luz').map(p => <ProjectCard key={p.id} p={p} />)}</div></div>
     <div className="project-explorations"><div className="exploration-heading"><p className="project-group-label">EARLY EXPLORATION</p><p>Personal AI, still in development.</p></div>{projects.filter(p => p.id === 'luz').map(p => <ProjectCard key={p.id} p={p} />)}</div>
     <p className="project-disclosure">Independent software and research by Christian Olivares-Rodriguez.</p>
   </section>
