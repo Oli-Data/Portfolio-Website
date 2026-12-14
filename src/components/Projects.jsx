@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import LumitudyBrand from './LumitudyBrand'
 import LuzBrand from './LuzBrand'
 import SelahBrand from './SelahBrand'
@@ -50,11 +51,37 @@ function ProjectVisual({id}) {
   return <div className="project-visual model-visual"><div><strong>86<span>%</span></strong><p>Recorded accuracy</p></div><div><strong>0.59</strong><p>Arrest-class recall</p></div><span>Random holdout · ~75% baseline</span></div>
 }
 
+const mobileCard = window.matchMedia('(max-width: 760px)')
+function subscribeLayout(notify) {
+  mobileCard.addEventListener('change', notify)
+  return () => mobileCard.removeEventListener('change', notify)
+}
+
 function focusAtlasEntry(link) {
-  if (link && window.location.hash === '#ookla') {
-    link.focus({ preventScroll: true })
+  if (!link || window.location.hash !== '#ookla') return
+  link.focus({ preventScroll: true })
+  if (mobileCard.matches) {
+    // The top of the card can be a full screen above the link on a short phone.
+    requestAnimationFrame(() => {
+      if (document.activeElement === link) link.scrollIntoView({ block: 'center', behavior: 'instant' })
+    })
+  } else {
     link.closest('article').scrollIntoView({ behavior: 'instant' })
   }
+}
+
+function AtlasIntro({ p }) {
+  const mobile = useSyncExternalStore(subscribeLayout, () => mobileCard.matches)
+  const label = <>Explore the atlas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></>
+  const button = 'button button-primary explore'
+  const link = <a id="atlas-link" href="/research/california-mobile-broadband-atlas/" ref={focusAtlasEntry} className={mobile ? button : undefined}>
+    {mobile ? label : <><span>{p.name}</span><span className={button}>{label}</span></>}
+  </a>
+  return <>
+    <h3 className="project-name"><ResearchSymbol compact />{mobile ? <span>{p.name}</span> : link}</h3>
+    <p className="project-thesis">{p.title}</p><p>{p.description}</p>
+    {mobile && link}
+  </>
 }
 
 function ProjectCard({ p }) {
@@ -62,12 +89,10 @@ function ProjectCard({ p }) {
     <ProjectVisual id={p.id}/>
     <div className="project-content">
       <p className="eyebrow">{p.number} / {p.kind}</p><span className="status-chip">{p.status}</span>
-      <h3 className="project-name">{p.id === 'luz' ? <LuzBrand compact /> : <><ResearchSymbol compact />
-        {p.id === 'ookla' ? <a id="atlas-link" href="/research/california-mobile-broadband-atlas/" ref={focusAtlasEntry}>
-          <span>{p.name}</span>
-          <span className="button button-primary explore">Explore the atlas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></span>
-        </a> : <span>{p.name}</span>}</>}</h3>
-      <p className="project-thesis">{p.title}</p><p>{p.description}</p>
+      {p.id === 'ookla' ? <AtlasIntro p={p} /> : <>
+        <h3 className="project-name">{p.id === 'luz' ? <LuzBrand compact /> : <><ResearchSymbol compact /><span>{p.name}</span></>}</h3>
+        <p className="project-thesis">{p.title}</p><p>{p.description}</p>
+      </>}
       <div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div>
       <details><summary>{p.id === 'luz' ? 'My work & project notes' : 'Methods & results'} <span>+</span></summary><div className="detail-body">
         <h4>My contribution</h4><p>{p.built}</p>
