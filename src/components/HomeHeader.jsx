@@ -1,5 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import ThemeControl from './ThemeControl'
+
+const sections = [
+  ['#projects', 'Software'],
+  ['#research', 'Research'],
+  ['#about', 'About'],
+  ['/Christian_Olivares_Rodriguez_Resume.pdf', 'Résumé'],
+  ['#contact', 'Contact'],
+]
 
 const drawings = {
   Software: 'M3 5h18v14H3zM3 9h18m-13 3 2 2-2 2m5 0h3',
@@ -9,8 +17,8 @@ const drawings = {
   Contact: 'M3 5h18v14H3zM3 6l9 7 9-7',
 }
 
-function Wordmark({ onClick }) {
-  return <a href="#home" className="personal-wordmark" onClick={onClick}
+function Wordmark({ homePath, onClick }) {
+  return <a href={`${homePath}#home`} className="personal-wordmark" onClick={onClick}
     aria-label="Christian Olivares-Rodriguez, home">Christian O.</a>
 }
 
@@ -29,11 +37,24 @@ function Destinations({ links, close }) {
   })
 }
 
-export default function HomeHeader({ links }) {
+export default function HomeHeader({ homePath = '' }) {
+  const links = sections.map(([href, label]) => [href.startsWith('#') ? homePath + href : href, label])
   const drawer = useRef(null)
   const opener = useRef(null)
   const closer = useRef(null)
   const [open, setOpen] = useState(false)
+
+  // Cross-page fragments can resolve before React mounts the landing sections.
+  // Only handle header sections. The atlas entry owns its own #ookla focus.
+  useLayoutEffect(() => {
+    const { hash } = window.location
+    if (homePath || !hash || !sections.some(([href]) => href === hash)) return
+    const section = document.getElementById(hash.slice(1))
+    if (!section) return
+    section.tabIndex = -1
+    section.focus({ preventScroll: true })
+    section.scrollIntoView({ behavior: 'instant' })
+  }, [homePath])
 
   useEffect(() => {
     const desktop = matchMedia('(min-width: 761px)')
@@ -62,7 +83,7 @@ export default function HomeHeader({ links }) {
 
   return <header className="personal-header">
     <nav className="personal-bar" aria-label="Main navigation">
-      <Wordmark />
+      <Wordmark homePath={homePath} />
       <div className="desktop-destinations">
         <ThemeControl />
         <Destinations links={links} />
@@ -80,7 +101,7 @@ export default function HomeHeader({ links }) {
         if (event.key === 'Escape' && event.target.closest('.theme-control[data-open="true"]')) event.preventDefault()
       }}>
       <div className="personal-bar">
-        <Wordmark onClick={close} />
+        <Wordmark homePath={homePath} onClick={close} />
         {open && <ThemeControl />}
         <button type="button" className="drawer-key" aria-label="Close menu" ref={closer} onClick={close}>
           <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">

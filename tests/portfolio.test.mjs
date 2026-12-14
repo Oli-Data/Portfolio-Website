@@ -70,7 +70,7 @@ test('local anchors have actual destinations and no future-home link was fabrica
   assert.ok(current.includes('id={p.id}'))
   for (const project of projectData(current)) targets.add(project.id)
   for (const anchor of all.matchAll(/href="#([^"]+)"/g)) assert.ok(targets.has(anchor[1]), anchor[1])
-  for (const link of read('src/App.jsx').matchAll(/\['#([^']+)',/g)) assert.ok(targets.has(link[1]), link[1])
+  for (const link of read('src/components/HomeHeader.jsx').matchAll(/\['#([^']+)',/g)) assert.ok(targets.has(link[1]), link[1])
   assert.match(all,/id="projects"/)
   assert.match(all,/id="about"/)
   assert.match(all,/id="contact"/)
@@ -132,12 +132,26 @@ test('CO initials center the visible pair without trailing negative letter spaci
 
 test('homepage offers the same direct hiring and work routes in both layouts', () => {
   const app = read('src/App.jsx')
+  assert.ok(app.includes('<HomeHeader />'))
   const header = read('src/components/HomeHeader.jsx')
   const pdf = read('src/components/Hero.jsx').match(/href="([^"]+\.pdf)"/)[1]
-  assert.ok(app.includes(`['${pdf}', 'Résumé']`))
-  for (const target of ['projects', 'research', 'about', 'contact']) assert.ok(app.includes(`['#${target}',`))
+  assert.ok(header.includes(`['${pdf}', 'Résumé']`))
+  for (const target of ['projects', 'research', 'about', 'contact']) assert.ok(header.includes(`['#${target}',`))
   assert.equal(header.match(/<Destinations links=\{links\}/g).length, 2)
   assert.match(header, /aria-haspopup="dialog"/)
   assert.match(header, /showModal\(\)/)
   assert.match(header, /<dialog[^>]*aria-label="Portfolio menu"/)
+})
+
+test('atlas shares the portfolio header while retaining the project return link', () => {
+  const atlas = read('src/atlas/main.jsx')
+  assert.ok(atlas.includes("import HomeHeader from '../components/HomeHeader'"))
+  assert.ok(atlas.includes('<HomeHeader homePath="/" />'))
+  for (const file of ['src/atlas/atlas.css', 'src/styles/portfolio.css']) {
+    assert.ok(read(file).includes("@import '../components/HomeHeader.css'"))
+  }
+  const page = read('research/california-mobile-broadband-atlas/index.html')
+  assert.ok(page.includes('class="text-link back" href="/#ookla"'))
+  assert.ok(page.includes('href="#sources"'))
+  assert.ok(page.includes('href="/research/california-mobile-broadband-divide/"'))
 })

@@ -4,6 +4,7 @@
 @import '../styles/appearance.css';
 @import '../styles/refinements.css';
 @import '../styles/viewport.css';
+@import '../components/HomeHeader.css';
 
 #root {
   padding-bottom: 46px;

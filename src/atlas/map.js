@@ -255,7 +255,10 @@ export function startAtlas({ cells, outline, edges }, fail) {
     canvas.focus({ preventScroll: true })
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && selected) select(null)
+    if (e.key !== 'Escape' || !selected) return
+    // Escape in the navigation closes that layer without dismissing the map reading.
+    if (e.target.closest?.('dialog[open], .theme-control[data-open="true"]')) return
+    select(null)
   })
   refreshAppearance()
   new MutationObserver(refreshAppearance).observe(document.documentElement, {

@@ -1,14 +1,9 @@
 import { createRoot } from 'react-dom/client'
-import Nav from '../components/Nav'
+import HomeHeader from '../components/HomeHeader'
 import ResearchSymbol from '../components/ResearchSymbol'
 import './atlas.css'
 
-const links = [
-  ['#ookla', 'Selected work'],
-  ['research/california-mobile-broadband-divide/', 'Read the analysis'],
-  ['research/california-mobile-broadband-atlas/#sources', 'Sources'],
-]
-createRoot(document.getElementById('atlas-header')).render(<Nav homePath="/" links={links} />)
+createRoot(document.getElementById('atlas-header')).render(<HomeHeader homePath="/" />)
 createRoot(document.getElementById('atlas-symbol')).render(<ResearchSymbol />)
 
 function fallback(error) {

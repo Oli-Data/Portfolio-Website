@@ -1,0 +1,57 @@
+/* The wordmark and divided key share the lab site's baselines. No blur on scroll. */
+.personal-header {
+  position:sticky; top:var(--safe-area-top); z-index:100;
+  background:linear-gradient(var(--bg) 76%,transparent);
+}
+.personal-bar {
+  position:relative; display:flex; align-items:center; justify-content:space-between;
+  width:min(94%,1440px); height:70px; margin-inline:auto;
+}
+.personal-wordmark {
+  display:inline-flex; align-items:center; min-height:44px; white-space:nowrap;
+  font:700 19px/1 var(--font-display); letter-spacing:-.035em;
+}
+.desktop-destinations { display:flex; align-items:center; gap:clamp(18px,2.9vw,40px); }
+.desktop-destinations > a { display:flex; align-items:center; min-height:44px; gap:6px; font-size:15px; font-weight:500; }
+.desktop-destinations > a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:6px; }
+.personal-header .theme-orb, .drawer-key {
+  width:44px; height:44px; padding:0; border:0; background:none;
+  color:var(--ink); border-radius:12px; box-shadow:none;
+}
+.personal-header :is(.personal-wordmark,.theme-orb,.drawer-key):focus-visible { outline-offset:1px; }
+.personal-header .theme-orb:hover, .personal-header [data-open="true"] .theme-orb { background:var(--theme-selected); }
+.personal-header .theme-options { background:var(--glass-fallback); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.drawer-key { display:none; }
+.personal-drawer {
+  inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  margin:0; border:none; overflow:hidden;
+  padding:var(--safe-area-top) var(--safe-area-right) var(--safe-area-bottom) var(--safe-area-left);
+  color:var(--ink); background:radial-gradient(ellipse at 100% 0%,var(--theme-blue),transparent 66%),var(--bg);
+}
+.personal-drawer::backdrop { background:var(--bg); }
+.personal-drawer[open] { display:flex; flex-direction:column; }
+html:has(.personal-drawer[open]) { overflow:hidden; }
+.personal-drawer .personal-bar { flex:none; z-index:1; }
+.personal-drawer .theme-control { margin-left:auto; }
+.drawer-destinations {
+  display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain;
+  width:min(100%,500px); margin:auto; padding:10px 16px; scroll-padding-block:10px;
+}
+.drawer-destinations a {
+  display:flex; align-items:center; gap:16px; flex:none; min-height:56px;
+  height:clamp(56px,10.4vh,90px); height:clamp(56px,10.4dvh,90px); padding:0 12px;
+  font:600 clamp(21px,6.8vw,28px)/1.2 var(--font-display); letter-spacing:-.04em;
+  border-radius:18px;
+}
+.drawer-destinations a:is(:hover,:focus-visible,:active) { background:var(--theme-selected); outline-offset:0; }
+.drawer-icon { width:clamp(36px,6dvh,50px); fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; }
+@media(max-width:760px) {
+  .personal-bar { width:100%; height:58px; padding:0 10px 0 20px; }
+  .personal-wordmark { font-size:18px; }
+  .desktop-destinations { display:none; }
+  .drawer-key { display:grid; place-items:center; }
+  .personal-drawer .theme-options { right:10px; max-width:calc(100% - 20px); }
+}
+@media(forced-colors:active) {
+  .personal-header, .personal-drawer, .personal-header .theme-options { background:Canvas; color:CanvasText; }
+}
